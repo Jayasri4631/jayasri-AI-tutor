@@ -1,0 +1,67 @@
+{
+  "entities": {
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user within the TutorConnect application.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the user."
+        },
+        "firstName": {
+          "type": "string",
+          "description": "The first name of the user."
+        },
+        "lastName": {
+          "type": "string",
+          "description": "The last name of the user."
+        },
+        "email": {
+          "type": "string",
+          "description": "The email address of the user.",
+          "format": "email"
+        },
+        "isTutor": {
+          "type": "boolean",
+          "description": "Indicates whether the user is a tutor."
+        }
+      },
+      "required": [
+        "id",
+        "firstName",
+        "lastName",
+        "email",
+        "isTutor"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores user profile information.  The 'userId' is derived from Firebase Authentication's `uid`. This structure enables path-based access control, making security rules simple and efficient.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user, obtained from Firebase Authentication."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure is designed to support user authentication and profile management for the TutorConnect application. It prioritizes Authorization Independence by avoiding `get()` calls in security rules. User data is stored in the `/users/{userId}` collection, enabling path-based ownership for security. This design supports the required QAPs by ensuring that `list` operations are secure through structural segregation. Each user has their own document, and access is controlled based on the authenticated `userId`. Specifically, the structure avoids mixing public and private data in the same collections."
+  }
+}
