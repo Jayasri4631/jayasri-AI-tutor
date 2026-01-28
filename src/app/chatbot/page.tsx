@@ -8,7 +8,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { Avatar } from '@/components/ui/avatar';
 import { SendHorizonal, Bot, User } from 'lucide-react';
 import { subjectChat } from '@/ai/flows/subject-chat-flow';
-import type { Message as GenkitMessage } from 'genkit/experimental/ai';
+import type { Message as GenkitMessage } from 'genkit/ai';
 import { cn } from '@/lib/utils';
 import { Skeleton } from '@/components/ui/skeleton';
 
