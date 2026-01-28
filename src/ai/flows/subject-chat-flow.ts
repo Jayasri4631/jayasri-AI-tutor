@@ -11,13 +11,13 @@ import {ai} from '@/ai/genkit';
 import {Message} from 'genkit';
 import {z} from 'genkit';
 
-export const SubjectChatInputSchema = z.object({
+const SubjectChatInputSchema = z.object({
   history: z.array(Message.schema),
 });
 
 export type SubjectChatInput = z.infer<typeof SubjectChatInputSchema>;
 
-export const SubjectChatOutputSchema = z.object({
+const SubjectChatOutputSchema = z.object({
   response: z.string(),
 });
 
