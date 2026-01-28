@@ -8,7 +8,7 @@
  */
 
 import {ai} from '@/ai/genkit';
-import {Message} from 'genkit/ai';
+import {Message} from 'genkit';
 import {z} from 'genkit';
 
 export const SubjectChatInputSchema = z.object({
