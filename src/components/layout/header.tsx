@@ -23,6 +23,7 @@ const navLinks = [
   { href: '/', label: 'Find a Tutor' },
   { href: '/messaging', label: 'Messaging' },
   { href: '/profile-review', label: 'Profile Review' },
+  { href: '/chatbot', label: 'AI Chat' },
 ];
 
 export function Header() {
