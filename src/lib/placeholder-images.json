@@ -1,3 +1,64 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "tutor-1",
+      "description": "Profile picture of Dr. Evelyn Reed",
+      "imageUrl": "https://images.unsplash.com/photo-1580894732444-8ecded7900cd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3b21hbiUyMHRlYWNoZXJ8ZW58MHx8fHwxNzY5NTA2MjMxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman teacher"
+    },
+    {
+      "id": "tutor-2",
+      "description": "Profile picture of Marcus Hayes",
+      "imageUrl": "https://images.unsplash.com/photo-1562693313-2ef8cef483a7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtYW4lMjBwcm9mZXNzb3J8ZW58MHx8fHwxNzY5NTkxMzcwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "man professor"
+    },
+    {
+      "id": "tutor-3",
+      "description": "Profile picture of Sofia Chen",
+      "imageUrl": "https://images.unsplash.com/photo-1618053448701-5220304dc9ae?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx3b21hbiUyMHNjaWVudGlzdHxlbnwwfHx8fDE3Njk1OTExMjh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman scientist"
+    },
+    {
+      "id": "tutor-4",
+      "description": "Profile picture of David Miller",
+      "imageUrl": "https://images.unsplash.com/photo-1763575648299-112f891d0b64?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxtYW4lMjB3cml0ZXJ8ZW58MHx8fHwxNzY5NDk1MTE2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "man writer"
+    },
+    {
+      "id": "tutor-5",
+      "description": "Profile picture of Chloe Dubois",
+      "imageUrl": "https://images.unsplash.com/photo-1723407778173-90c380a6b1f3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx3b21hbiUyMGFydGlzdHxlbnwwfHx8fDE3Njk0OTY0NDN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman artist"
+    },
+    {
+      "id": "tutor-6",
+      "description": "Profile picture of Ben Carter",
+      "imageUrl": "https://images.unsplash.com/photo-1644851129307-e3c7917952e2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxtYW4lMjBtdXNpY2lhbnxlbnwwfHx8fDE3Njk1OTEzNzB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "man musician"
+    },
+    {
+      "id": "reviewer-1",
+      "description": "Avatar of Alex Johnson",
+      "imageUrl": "https://images.unsplash.com/photo-1561065533-316e3142d586?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxwZXJzb24lMjBzdHVkZW50fGVufDB8fHx8MTc2OTUxMDE4OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person student"
+    },
+    {
+      "id": "reviewer-2",
+      "description": "Avatar of Maria Garcia",
+      "imageUrl": "https://images.unsplash.com/photo-1675324424588-a473769fd072?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxwZXJzb24lMjBzdHVkZW50fGVufDB8fHx8MTc2OTUxMDE4OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person student"
+    },
+    {
+      "id": "reviewer-3",
+      "description": "Avatar of Kenji Tanaka",
+      "imageUrl": "https://images.unsplash.com/photo-1512229528664-34121a259e0b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxwZXJzb24lMjBzdHVkZW50fGVufDB8fHx8MTc2OTUxMDE4OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person student"
+    },
+    {
+      "id": "reviewer-4",
+      "description": "Avatar of Fatima Al-Jamil",
+      "imageUrl": "https://images.unsplash.com/photo-1606660956148-5291deb68185?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8cGVyc29uJTIwc3R1ZGVudHxlbnwwfHx8fDE3Njk1MTAxODl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person student"
+    }
+  ]
 }
