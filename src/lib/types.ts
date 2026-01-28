@@ -38,3 +38,11 @@ export type Conversation = {
   lastMessage: string;
   messages: Message[];
 };
+
+export type AppUser = {
+  id: string;
+  firstName: string;
+  lastName: string;
+  email: string;
+  isTutor: boolean;
+};
