@@ -12,7 +12,7 @@ import {Message} from 'genkit';
 import {z} from 'genkit';
 
 export const SubjectChatInputSchema = z.object({
-  history: z.array(Message.schema()),
+  history: z.array(Message.schema),
 });
 
 export type SubjectChatInput = z.infer<typeof SubjectChatInputSchema>;
