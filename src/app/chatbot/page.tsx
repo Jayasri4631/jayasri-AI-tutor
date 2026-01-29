@@ -21,7 +21,7 @@ type ChatMessage = {
 export default function ChatbotPage() {
   const [history, setHistory] = useState<ChatMessage[]>([]);
   const [message, setMessage] = useState('');
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const scrollToBottom = () => {
@@ -30,13 +30,30 @@ export default function ChatbotPage() {
 
   useEffect(() => {
     // Start with the bot's greeting
-    setHistory([
-      {
-        id: `bot-initial`,
-        role: 'model',
-        text: "Which subject do you want to chat with me?",
-      },
-    ]);
+    async function startConversation() {
+        setIsLoading(true);
+        const genkitHistory: GenkitMessage[] = [];
+        try {
+            const result = await subjectChat({ history: genkitHistory });
+            const botMessage: ChatMessage = {
+                id: `bot-initial-${Date.now()}`,
+                role: 'model',
+                text: result.response,
+            };
+            setHistory([botMessage]);
+        } catch (error) {
+            console.error('Failed to get initial response:', error);
+            const errorMessage: ChatMessage = {
+                id: `bot-error-initial-${Date.now()}`,
+                role: 'model',
+                text: 'Sorry, something went wrong. Please try again later.',
+            };
+            setHistory([errorMessage]);
+        } finally {
+            setIsLoading(false);
+        }
+    }
+    startConversation();
   }, []);
 
   useEffect(() => {
@@ -128,7 +145,17 @@ export default function ChatbotPage() {
                   )}
                 </div>
               ))}
-               {isLoading && (
+               {isLoading && history.length === 0 && (
+                 <div className="flex items-start gap-3">
+                    <Avatar className="h-8 w-8 bg-primary text-primary-foreground flex-shrink-0 items-center justify-center flex">
+                      <Bot className="h-5 w-5" />
+                    </Avatar>
+                    <div className="max-w-md p-3 rounded-lg bg-secondary space-y-2">
+                       <Skeleton className="h-4 w-[250px]" />
+                    </div>
+                  </div>
+               )}
+               {isLoading && history.length > 0 && (
                 <div className="flex items-start gap-3">
                   <Avatar className="h-8 w-8 bg-primary text-primary-foreground flex-shrink-0 items-center justify-center flex">
                     <Bot className="h-5 w-5" />
