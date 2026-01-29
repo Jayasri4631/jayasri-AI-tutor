@@ -4,7 +4,10 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 const getImage = (id: string) => {
   const image = PlaceHolderImages.find((img) => img.id === id);
   if (!image) {
-    throw new Error(`Image with id ${id} not found.`);
+    // Fallback to a default image if not found
+    const fallback = PlaceHolderImages.find((img) => img.id === 'user-avatar');
+    if(fallback) return fallback;
+    throw new Error(`Image with id ${id} not found and fallback is missing.`);
   }
   return image;
 };
@@ -105,9 +108,9 @@ export const conversations: Conversation[] = [
     tutorAvatarUrl: getImage('tutor-1').imageUrl,
     lastMessage: 'Sounds great! I will see you on Wednesday.',
     messages: [
-      { id: 'msg-1', sender: 'user', text: 'Hi Dr. Reed, I\'d like to book a session for next week.', timestamp: '10:00 AM', avatarUrl: 'https://picsum.photos/seed/user/40/40' },
+      { id: 'msg-1', sender: 'user', text: 'Hi Dr. Reed, I\'d like to book a session for next week.', timestamp: '10:00 AM', avatarUrl: getImage('user-avatar').imageUrl },
       { id: 'msg-2', sender: 'tutor', text: 'Of course! I have availability on Wednesday at 4 PM. Does that work for you?', timestamp: '10:01 AM', avatarUrl: getImage('tutor-1').imageUrl },
-      { id: 'msg-3', sender: 'user', text: 'Yes, that works perfectly. Thank you!', timestamp: '10:02 AM', avatarUrl: 'https://picsum.photos/seed/user/40/40' },
+      { id: 'msg-3', sender: 'user', text: 'Yes, that works perfectly. Thank you!', timestamp: '10:02 AM', avatarUrl: getImage('user-avatar').imageUrl },
       { id: 'msg-4', sender: 'tutor', text: 'Sounds great! I will see you on Wednesday.', timestamp: '10:03 AM', avatarUrl: getImage('tutor-1').imageUrl },
     ]
   },
@@ -118,7 +121,7 @@ export const conversations: Conversation[] = [
     tutorAvatarUrl: getImage('tutor-2').imageUrl,
     lastMessage: 'Can you send over the essay prompt?',
     messages: [
-      { id: 'msg-5', sender: 'user', text: 'Hi Marcus, I need help with my history essay.', timestamp: 'Yesterday', avatarUrl: 'https://picsum.photos/seed/user/40/40' },
+      { id: 'msg-5', sender: 'user', text: 'Hi Marcus, I need help with my history essay.', timestamp: 'Yesterday', avatarUrl: getImage('user-avatar').imageUrl },
       { id: 'msg-6', sender: 'tutor', text: 'I can certainly help with that. Can you send over the essay prompt?', timestamp: 'Yesterday', avatarUrl: getImage('tutor-2').imageUrl },
     ]
   }
